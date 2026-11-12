@@ -2217,6 +2217,7 @@ static LRESULT handle_internal_message( HWND hwnd, UINT msg, WPARAM wparam, LPAR
 
         if (!wparam && get_window_thread( NtUserGetForegroundWindow(), NULL ) == GetCurrentThreadId()) return 0;
         if (!set_active_window( (HWND)wparam, &prev, FALSE, TRUE, lparam )) return 0;
+        if (!wparam) release_capture_for_deactivation();
         return (LRESULT)prev;
     }
     case WM_WINE_KEYBOARD_LL_HOOK:
