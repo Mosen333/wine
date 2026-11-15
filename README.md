@@ -179,14 +179,14 @@ All four are maintained by their authors, independently of this repository.
 
 ```bash
 git clone https://github.com/Mosen333/wine.git && cd wine
-git checkout d2d1-dcomp-12.0-rc3-plugins
+git checkout d2d1-dcomp-12.0-rc3-plugins-hyprland
 ./configure --prefix=/opt/wine-d2d1 --enable-archs=i386,x86_64
 make -j$(nproc)
 sudo make install DESTDIR=/your/directory
 ```
 
-`d2d1-dcomp-12.0-rc3-plugins` is the main branch; on Hyprland, check out
-`d2d1-dcomp-12.0-rc3-plugins-hyprland` instead.
+`d2d1-dcomp-12.0-rc3-plugins-hyprland` is the branch for Hyprland; on any other desktop,
+check out `d2d1-dcomp-12.0-rc3-plugins` instead.
 
 The `opt` directory in the destination directory holds the Wine runner folder, which can be
 copied to wherever a prefix manager such as Bottles keeps its runners.
