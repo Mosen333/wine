@@ -210,6 +210,10 @@ compilers: 32-bit hosts and plugins load `d2d1`, `dcomp` and `dxgi` directly.
   borders resize it. Prefixes made before the entry get it on their next update by a new
   runner build (or `wineboot -u`); otherwise set it under
   `HKCU\Software\Wine\AppDefaults\FL64.exe\X11 Driver`.
+- **`wine.inf` sets `IgnoreWorkArea=Y` for the whole prefix:** Wine reports the whole monitor
+  as the work area, including the strip Hyprland's bar reserves, so a window made fullscreen
+  with SUPER + F stays fullscreen (FL Studio moved itself back below the bar). Set it under
+  `HKCU\Software\Wine\X11 Driver` in prefixes made before that.
 
 Step-by-step setups: [Steinberg Cubase 15, Nuendo 15 and Dorico 6](documentation/steinberg-setup-guide.md)
 and the [fonts a prefix needs for plugin GUIs](documentation/wine-font-setup-guide.md).
