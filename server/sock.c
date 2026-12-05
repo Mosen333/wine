@@ -236,6 +236,11 @@ struct bound_addr
 
 #define MIN_RCVBUF 65536
 
+/* Windows' loopback fast path hands data straight to the receiving socket, so
+ * applications rely on a blocking send of a large buffer completing before the
+ * other end reads. Give such sockets host buffers big enough for that. */
+#define LOOPBACK_FAST_PATH_BUFSIZE (4 * 1024 * 1024)
+
 struct sock
 {
     struct object       obj;         /* object header */
@@ -3513,6 +3518,33 @@ static void sock_ioctl( struct fd *fd, ioctl_code_t code, struct async *async )
         }
 
         set_reply_data( &rcvbuf, sizeof(rcvbuf) );
+        return;
+    }
+
+    case IOCTL_AFD_WINE_SET_LOOPBACK_FAST_PATH:
+    {
+        int value, size = LOOPBACK_FAST_PATH_BUFSIZE;
+        socklen_t len;
+
+        if (get_req_data_size() < sizeof(DWORD))
+        {
+            set_error( STATUS_BUFFER_TOO_SMALL );
+            return;
+        }
+        if (sock->type != WS_SOCK_STREAM)
+        {
+            set_error( STATUS_NOT_SUPPORTED );
+            return;
+        }
+        if (!*(DWORD *)get_req_data()) return;
+
+        /* only the host buffers grow, the values the application set or reads stay the same */
+        len = sizeof(value);
+        if (getsockopt( unix_fd, SOL_SOCKET, SO_RCVBUF, &value, &len ) || value < size)
+            setsockopt( unix_fd, SOL_SOCKET, SO_RCVBUF, &size, sizeof(size) );
+        len = sizeof(value);
+        if (getsockopt( unix_fd, SOL_SOCKET, SO_SNDBUF, &value, &len ) || value < size)
+            setsockopt( unix_fd, SOL_SOCKET, SO_SNDBUF, &size, sizeof(size) );
         return;
     }
 

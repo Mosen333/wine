@@ -2456,6 +2456,7 @@ static const char *debugstr_wsaioctl(DWORD code)
         IOCTL_NAME(SIO_IDEAL_SEND_BACKLOG_CHANGE);
         IOCTL_NAME(SIO_IDEAL_SEND_BACKLOG_QUERY);
         IOCTL_NAME(SIO_KEEPALIVE_VALS);
+        IOCTL_NAME(SIO_LOOPBACK_FAST_PATH);
         IOCTL_NAME(SIO_MULTIPOINT_LOOPBACK);
         IOCTL_NAME(SIO_MULTICAST_SCOPE);
         /* IOCTL_NAME(SIO_QUERY_RSS_SCALABILITY_INFO);
@@ -3197,6 +3198,16 @@ INT WINAPI WSAIoctl(SOCKET s, DWORD code, LPVOID in_buff, DWORD in_size, LPVOID 
 
         FIXME( "%s stub\n", debugstr_wsaioctl( code ) );
         ret = server_ioctl_sock( s, IOCTL_AFD_WINE_COMPLETE_ASYNC, &status, sizeof(status),
+                                 NULL, 0, ret_size, overlapped, completion );
+        SetLastError( ret );
+        return ret ? -1 : 0;
+    }
+
+    case SIO_LOOPBACK_FAST_PATH:
+    {
+        DWORD ret;
+
+        ret = server_ioctl_sock( s, IOCTL_AFD_WINE_SET_LOOPBACK_FAST_PATH, in_buff, in_size,
                                  NULL, 0, ret_size, overlapped, completion );
         SetLastError( ret );
         return ret ? -1 : 0;

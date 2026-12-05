@@ -40,6 +40,7 @@ struct tcp_keepalive
 #define SIO_INDEX_MCASTIF     _WSAIOW(IOC_VENDOR, 9)
 #define SIO_INDEX_ADD_MCAST   _WSAIOW(IOC_VENDOR, 10)
 #define SIO_INDEX_DEL_MCAST   _WSAIOW(IOC_VENDOR, 11)
+#define SIO_LOOPBACK_FAST_PATH _WSAIOW(IOC_VENDOR, 16)
 
 #define RCVALL_OFF             0
 #define RCVALL_ON              1
@@ -68,6 +69,7 @@ struct tcp_keepalive
 #define WS_SIO_INDEX_MCASTIF     _WSAIOW(WS_IOC_VENDOR, 9)
 #define WS_SIO_INDEX_ADD_MCAST   _WSAIOW(WS_IOC_VENDOR, 10)
 #define WS_SIO_INDEX_DEL_MCAST   _WSAIOW(WS_IOC_VENDOR, 11)
+#define WS_SIO_LOOPBACK_FAST_PATH _WSAIOW(WS_IOC_VENDOR, 16)
 
 #define WS_RCVALL_OFF             0
 #define WS_RCVALL_ON              1
