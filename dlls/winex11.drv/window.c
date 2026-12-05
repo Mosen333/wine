@@ -2462,7 +2462,12 @@ static UINT window_update_client_config( struct x11drv_win_data *data )
     BOOL was_moved, covers_monitor;
     UINT flags;
 
-    if (!data->managed) return 0; /* unmanaged windows are managed by the Win32 side */
+    /* Unmanaged windows are placed by the Win32 side, but Hyprland still moves override-redirect
+     * windows itself: it maps FL Studio's screen-high plug-in menu (y 1, 1065 high on a 1080 high
+     * monitor) bottom-aligned at y 15. Ignoring that left the win32 rect 14 pixels above the X
+     * window, and every click went to the item above the one under the pointer. A config we did
+     * not ask for is final once no request of ours is pending, so take it as for managed windows. */
+    if (!data->managed && (data->embedded || !data->whole_window)) return 0;
     if (is_virtual_desktop()) return 0; /* ignore window manager config changes in virtual desktop mode */
     if (data->desired_state.wm_state != NormalState) return 0; /* ignore config changes on invisible/minimized windows */
 
