@@ -2711,6 +2711,16 @@ BOOL X11DRV_GetWindowStateUpdates( HWND hwnd, UINT *state_cmd, UINT *swp_flags, 
         /* the pointer is on the frame of this window (X11DRV_LeaveNotify) and the window manager is
          * moving the window with it: move the position along, so that the WM_MOUSEMOVE the server
          * synthesizes after the move stays on the frame */
+        /* only while the X server does not have the pointer on another window: the position is
+         * outdated then -- Splice, tiled below its minimum size, got a config every 1.5 s and moved
+         * the pointer of every Wine process in the prefix back to its edge, also while the user
+         * dragged in FL Studio's mixer */
+        if (*swp_flags && thread_data->pointer_left_hwnd == hwnd &&
+            pointer_on_other_window( data->display, data->whole_window ))
+        {
+            TRACE( "hwnd %p moved by the window manager, the pointer is on another window now\n", hwnd );
+            thread_data->pointer_left_hwnd = 0;
+        }
         if ((follow = *swp_flags && thread_data->pointer_left_hwnd == hwnd))
         {
             frame_pt.x = data->current_state.rect.left + thread_data->pointer_left_rel.x;

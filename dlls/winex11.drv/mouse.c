@@ -1632,6 +1632,27 @@ static BOOL is_lost_pointer_pos( int root_x, int root_y )
            root_x == data->pointer_lost_pos.x && root_y == data->pointer_lost_pos.y;
 }
 
+/* Whether the X server has the pointer on another X window than the top-level window that contains
+ * this one, so that a position kept on its frame (X11DRV_LeaveNotify) is outdated. The windows that
+ * Xwayland lets the pointer it lost enter, as they come under the point where it lost it, do not
+ * count. */
+BOOL pointer_on_other_window( Display *display, Window window )
+{
+    Window root, parent, child, *children, top = window;
+    int root_x, root_y, win_x, win_y;
+    unsigned int state, count;
+
+    if (!XQueryPointer( display, root_window, &root, &child, &root_x, &root_y, &win_x, &win_y, &state )) return FALSE;
+    if (!child || is_lost_pointer_pos( root_x, root_y )) return FALSE;
+    while (XQueryTree( display, top, &root, &parent, &children, &count ))
+    {
+        if (children) XFree( children );
+        if (!parent || parent == root) break;
+        top = parent;
+    }
+    return child != top;
+}
+
 /***********************************************************************
  *		GetCursorPos (X11DRV.@)
  */

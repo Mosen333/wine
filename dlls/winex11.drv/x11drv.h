@@ -818,6 +818,7 @@ extern void window_clear_padding( struct x11drv_win_data *data );
 extern UINT get_window_net_wm_state( Display *display, Window window, BOOL *hidden );
 extern void make_window_embedded( struct x11drv_win_data *data );
 extern void window_flush_wm_state_update( HWND hwnd );
+extern BOOL pointer_on_other_window( Display *display, Window window );
 extern Window create_client_window( HWND hwnd, RECT client_rect, const XVisualInfo *visual, Colormap colormap,
                                     BOOL offscreen );
 extern void set_expose_background_suppressed( HWND hwnd, BOOL suppress );
